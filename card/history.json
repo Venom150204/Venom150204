@@ -1,7 +1,9 @@
 {
  "count_from": "2026-12-22",
- "github_prs": 9,
- "bitbucket_prs": 92,
+ "merged_pull_requests_before": {
+  "github": 9,
+  "bitbucket": 92
+ },
  "github": {
   "2024-01-31": 1,
   "2024-02-27": 1,
@@ -196,6 +198,5 @@
   "2026-08-12": 1,
   "2026-08-13": 2,
   "2026-08-18": 1
- },
- "seen": []
+ }
 }

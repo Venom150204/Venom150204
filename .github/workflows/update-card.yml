@@ -14,11 +14,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Count and redraw
         env:
-          README_TOKEN: ${{ secrets.README_TOKEN }} # can read the private repositories
-          GITHUB_TOKEN: ${{ github.token }} # without README_TOKEN, public repositories only
+          GITHUB_TOKEN: ${{ github.token }} # made by GitHub for this run, no personal token needed
         run: python3 card/update.py
       - name: Save if something changed
-        # The bot is the author on purpose: updates made in your name would count as your commits.
+        # The bot is the author on purpose: updates made in your name would count as your contributions.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
