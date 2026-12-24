@@ -1,0 +1,26 @@
+name: Update profile card
+on:
+  schedule:
+    - cron: "17 * * * *" # every hour, a little past the hour because GitHub is busiest on the hour
+  workflow_dispatch: # adds a "Run workflow" button
+permissions:
+  contents: write
+concurrency: update-card
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Count and redraw
+        env:
+          README_TOKEN: ${{ secrets.README_TOKEN }} # can read the private repositories
+          GITHUB_TOKEN: ${{ github.token }} # without README_TOKEN, public repositories only
+        run: python3 card/update.py
+      - name: Save if something changed
+        # The bot is the author on purpose: updates made in your name would count as your commits.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add card/history.json assets
+          git diff --cached --quiet || (git commit -m "Update contributions" && git push)
